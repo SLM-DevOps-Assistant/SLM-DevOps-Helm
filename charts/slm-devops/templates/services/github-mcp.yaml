@@ -15,9 +15,14 @@ spec:
       labels:
         app: github-mcp-server
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: github-mcp-server
           image: {{ .Values.githubMcp.image }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command: ["/server/github-mcp-server"]
           args:
             - "http"

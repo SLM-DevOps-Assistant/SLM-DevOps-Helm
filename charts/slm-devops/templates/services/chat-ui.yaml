@@ -15,10 +15,16 @@ spec:
       labels:
         app: chat-ui
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: chat-ui
           image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.chatUi.repository .Values.imageTag }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: {{ .Values.chatUi.port }}
               name: http

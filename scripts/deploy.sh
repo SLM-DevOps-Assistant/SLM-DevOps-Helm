@@ -30,6 +30,8 @@ echo "==> Syncing Kubernetes Secret 'slm-devops-secrets' out-of-band (values nev
 MCP_GITHUB_TOKEN="${MCP_GITHUB_TOKEN:-$(read_env_var "${ORCH_ENV}" MCP_GITHUB_TOKEN)}"
 GITHUB_OAUTH_CLIENT_ID="${GITHUB_OAUTH_CLIENT_ID:-$(read_env_var "${ORCH_ENV}" GITHUB_OAUTH_CLIENT_ID)}"
 GITHUB_OAUTH_CLIENT_SECRET="${GITHUB_OAUTH_CLIENT_SECRET:-$(read_env_var "${ORCH_ENV}" GITHUB_OAUTH_CLIENT_SECRET)}"
+GITLAB_OAUTH_CLIENT_ID="${GITLAB_OAUTH_CLIENT_ID:-$(read_env_var "${ORCH_ENV}" GITLAB_OAUTH_CLIENT_ID)}"
+GITLAB_OAUTH_CLIENT_SECRET="${GITLAB_OAUTH_CLIENT_SECRET:-$(read_env_var "${ORCH_ENV}" GITLAB_OAUTH_CLIENT_SECRET)}"
 TOKEN_ENCRYPTION_KEY="${TOKEN_ENCRYPTION_KEY:-$(read_env_var "${ORCH_ENV}" TOKEN_ENCRYPTION_KEY)}"
 LLM_API_KEY="${LLM_API_KEY:-$(read_env_var "${ORCH_ENV}" LLM_API_KEY)}"
 DEEPSEEK_API_KEY="${DEEPSEEK_API_KEY:-$(read_env_var "${SLM_ENV}" DEEPSEEK_API_KEY)}"
@@ -39,6 +41,8 @@ kubectl create secret generic slm-devops-secrets \
   --from-literal="MCP_GITHUB_TOKEN=${MCP_GITHUB_TOKEN}" \
   --from-literal="GITHUB_OAUTH_CLIENT_ID=${GITHUB_OAUTH_CLIENT_ID}" \
   --from-literal="GITHUB_OAUTH_CLIENT_SECRET=${GITHUB_OAUTH_CLIENT_SECRET}" \
+  --from-literal="GITLAB_OAUTH_CLIENT_ID=${GITLAB_OAUTH_CLIENT_ID}" \
+  --from-literal="GITLAB_OAUTH_CLIENT_SECRET=${GITLAB_OAUTH_CLIENT_SECRET}" \
   --from-literal="TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY}" \
   --from-literal="LLM_API_KEY=${LLM_API_KEY:-internal-key}" \
   --from-literal="DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}" \
@@ -61,6 +65,7 @@ if [[ -n "${ALB_HOST}" ]]; then
     --set "config.frontendUrl=http://${ALB_HOST}" \
     --set "config.corsOrigins=http://${ALB_HOST}" \
     --set "config.githubOauthCallbackUrl=http://${ALB_HOST}/api/v1/auth/github/callback" \
+    --set "config.gitlabOauthCallbackUrl=http://${ALB_HOST}/api/v1/auth/gitlab/callback" \
     --wait \
     --timeout 3m
   echo "==> Application live at: http://${ALB_HOST}"

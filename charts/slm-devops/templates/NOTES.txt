@@ -7,9 +7,10 @@ SLM-DevOps-Assistant deployed into namespace `{{ .Release.Namespace }}`.
    ALB_HOST=$(kubectl get ingress slm-devops-ingress -n {{ .Release.Namespace }} -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
    echo "App URL: http://${ALB_HOST}"
 
-3. Once the ALB hostname is ready, sync OAuth callback & CORS URLs (and match it in your GitHub OAuth App):
+3. Once the ALB hostname is ready, sync OAuth callback & CORS URLs (and match them in your GitHub/GitLab OAuth Apps):
    helm upgrade {{ .Release.Name }} ./charts/slm-devops -n {{ .Release.Namespace }} --reuse-values \
      --set "config.frontendUrl=http://${ALB_HOST}" \
      --set "config.corsOrigins=http://${ALB_HOST}" \
-     --set "config.githubOauthCallbackUrl=http://${ALB_HOST}/api/v1/auth/github/callback"
+     --set "config.githubOauthCallbackUrl=http://${ALB_HOST}/api/v1/auth/github/callback" \
+     --set "config.gitlabOauthCallbackUrl=http://${ALB_HOST}/api/v1/auth/gitlab/callback"
 

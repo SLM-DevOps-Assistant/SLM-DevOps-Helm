@@ -22,10 +22,13 @@ config:
   llmTimeoutSeconds: "120.0"
   mcpTimeoutSeconds: "45.0"
   mcpReadonly: "true"
-  sandboxMcpTimeoutSeconds: "150.0"
-  maxToolCallsPerRun: "12"
+  sandboxMcpTimeoutSeconds: "210.0"
+  maxToolCallsPerRun: "16"
   githubOauthScopes: "repo,read:org"
   githubOauthTokenTtlSeconds: "604800"
+  gitlabBaseUrl: "https://gitlab.com"
+  gitlabOauthScopes: "api read_user read_repository write_repository"
+  gitlabOauthCallbackUrl: "http://localhost:8000/api/v1/auth/gitlab/callback"
   frontendUrl: "http://localhost:3000"
   corsOrigins: "http://localhost:3000"
   githubOauthCallbackUrl: "http://localhost:8000/api/v1/auth/github/callback"
@@ -124,6 +127,6 @@ ingress:
   enabled: true
   className: alb
   scheme: internet-facing
-  idleTimeoutSeconds: "180"
+  idleTimeoutSeconds: "240"
   host: ""
 

@@ -25,6 +25,13 @@ spec:
                 name: langgraph-orchestrator
                 port:
                   number: {{ .Values.orchestrator.port }}
+          - path: /api/v1/auth/gitlab
+            pathType: Prefix
+            backend:
+              service:
+                name: langgraph-orchestrator
+                port:
+                  number: {{ .Values.orchestrator.port }}
           - path: /
             pathType: Prefix
             backend:

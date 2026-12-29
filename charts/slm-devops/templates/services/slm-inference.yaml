@@ -16,6 +16,7 @@ spec:
       labels:
         app: slm-inference
     spec:
+      automountServiceAccountToken: false
       {{- if .Values.slmInference.gpu.enabled }}
       tolerations:
         {{- toYaml .Values.slmInference.gpu.tolerations | nindent 8 }}
@@ -24,6 +25,11 @@ spec:
         - name: slm-inference
           image: {{ $slmImage }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           {{- if .Values.slmInference.args }}
           args:
             {{- toYaml .Values.slmInference.args | nindent 12 }}

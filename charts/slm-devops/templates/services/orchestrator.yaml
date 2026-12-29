@@ -15,10 +15,16 @@ spec:
       labels:
         app: langgraph-orchestrator
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: orchestrator
           image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.orchestrator.repository .Values.imageTag }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: {{ .Values.orchestrator.port }}
               name: http
