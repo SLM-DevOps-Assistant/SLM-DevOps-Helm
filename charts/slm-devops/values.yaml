@@ -109,7 +109,7 @@ sandboxMcp:
       memory: "4Gi"
 
 redis:
-  image: "redis:7-alpine"
+  image: "redis:8-alpine"
   port: 6379
   storageSize: "5Gi"
   resources:
@@ -118,7 +118,7 @@ redis:
       memory: "128Mi"
     limits:
       cpu: "500m"
-      memory: "512Mi"
+      memory: "1Gi"
 
 networkPolicy:
   enabled: true
