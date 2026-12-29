@@ -126,3 +126,4 @@ ingress:
   scheme: internet-facing
   idleTimeoutSeconds: "180"
   host: ""
+

@@ -80,3 +80,4 @@ spec:
     - name: http
       port: {{ .Values.slmInference.port }}
       targetPort: {{ .Values.slmInference.port }}
+

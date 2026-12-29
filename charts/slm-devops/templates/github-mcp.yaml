@@ -56,3 +56,4 @@ spec:
     - name: http
       port: {{ .Values.githubMcp.port }}
       targetPort: {{ .Values.githubMcp.port }}
+

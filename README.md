@@ -24,3 +24,4 @@ helm lint ./charts/slm-devops
 # Deploy to EKS (reads AWS account/region + creates K8s Secret out-of-band)
 ./scripts/deploy.sh
 ```
+

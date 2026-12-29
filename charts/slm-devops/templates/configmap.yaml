@@ -37,3 +37,4 @@ data:
   FRONTEND_URL: {{ .Values.config.frontendUrl | quote }}
   CORS_ORIGINS: {{ .Values.config.corsOrigins | quote }}
   GITHUB_OAUTH_CALLBACK_URL: {{ .Values.config.githubOauthCallbackUrl | quote }}
+

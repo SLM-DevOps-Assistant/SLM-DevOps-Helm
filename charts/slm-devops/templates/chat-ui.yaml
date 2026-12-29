@@ -58,3 +58,4 @@ spec:
     - name: http
       port: {{ .Values.chatUi.port }}
       targetPort: {{ .Values.chatUi.port }}
+

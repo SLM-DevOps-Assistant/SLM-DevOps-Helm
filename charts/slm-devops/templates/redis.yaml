@@ -63,3 +63,4 @@ spec:
     - name: redis
       port: {{ .Values.redis.port }}
       targetPort: {{ .Values.redis.port }}
+

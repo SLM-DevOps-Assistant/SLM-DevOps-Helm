@@ -52,5 +52,18 @@ helm upgrade --install "${RELEASE_NAME}" "${HELM_REPO_DIR}/charts/slm-devops" \
   --wait \
   --timeout 5m
 
-echo "==> Deployed Ingress:"
-kubectl get ingress -n "${NAMESPACE}"
+ALB_HOST="$(kubectl get ingress slm-devops-ingress -n "${NAMESPACE}" -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' 2>/dev/null || true)"
+if [[ -n "${ALB_HOST}" ]]; then
+  echo "==> Detected ALB hostname (${ALB_HOST}); syncing OAuth & CORS URLs..."
+  helm upgrade "${RELEASE_NAME}" "${HELM_REPO_DIR}/charts/slm-devops" \
+    --namespace "${NAMESPACE}" \
+    --reuse-values \
+    --set "config.frontendUrl=http://${ALB_HOST}" \
+    --set "config.corsOrigins=http://${ALB_HOST}" \
+    --set "config.githubOauthCallbackUrl=http://${ALB_HOST}/api/v1/auth/github/callback" \
+    --wait \
+    --timeout 3m
+  echo "==> Application live at: http://${ALB_HOST}"
+else
+  echo "==> ALB hostname is still provisioning. Check with: kubectl get ingress -n ${NAMESPACE}"
+fi

@@ -11,3 +11,4 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" }}
 {{- define "slm-devops.image" -}}
 {{- printf "%s/%s:%s" .registry .repository .tag -}}
 {{- end -}}
+
