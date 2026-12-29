@@ -1,0 +1,82 @@
+{{- $slmImage := default (printf "%s/%s:%s" .Values.ecrRegistry .Values.slmInference.repository .Values.imageTag) .Values.slmInference.customImage -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slm-inference
+  labels:
+    app: slm-inference
+    {{- include "slm-devops.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.slmInference.replicas }}
+  selector:
+    matchLabels:
+      app: slm-inference
+  template:
+    metadata:
+      labels:
+        app: slm-inference
+    spec:
+      {{- if .Values.slmInference.gpu.enabled }}
+      tolerations:
+        {{- toYaml .Values.slmInference.gpu.tolerations | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: slm-inference
+          image: {{ $slmImage }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          {{- if .Values.slmInference.args }}
+          args:
+            {{- toYaml .Values.slmInference.args | nindent 12 }}
+          {{- end }}
+          ports:
+            - containerPort: {{ .Values.slmInference.port }}
+              name: http
+          env:
+            - name: PORT
+              value: {{ .Values.slmInference.port | quote }}
+            - name: DEEPSEEK_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.existingSecretName }}
+                  key: DEEPSEEK_API_KEY
+                  optional: true
+          resources:
+            requests:
+              {{- toYaml .Values.slmInference.resources.requests | nindent 14 }}
+            limits:
+              {{- toYaml .Values.slmInference.resources.limits | nindent 14 }}
+              {{- if .Values.slmInference.gpu.enabled }}
+              nvidia.com/gpu: {{ .Values.slmInference.gpu.count }}
+              {{- end }}
+          startupProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.slmInference.port }}
+            failureThreshold: {{ .Values.slmInference.startupProbe.failureThreshold }}
+            periodSeconds: {{ .Values.slmInference.startupProbe.periodSeconds }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.slmInference.port }}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.slmInference.port }}
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: slm-inference
+  labels:
+    app: slm-inference
+    {{- include "slm-devops.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    app: slm-inference
+  ports:
+    - name: http
+      port: {{ .Values.slmInference.port }}
+      targetPort: {{ .Values.slmInference.port }}

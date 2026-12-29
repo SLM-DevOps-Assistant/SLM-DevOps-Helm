@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: slm-devops-config
+  labels:
+    {{- include "slm-devops.labels" . | nindent 4 }}
+data:
+  APP_NAME: {{ .Values.config.appName | quote }}
+  APP_VERSION: {{ .Values.config.appVersion | quote }}
+  ENVIRONMENT: {{ .Values.config.environment | quote }}
+  HOST: "0.0.0.0"
+  PORT: {{ .Values.orchestrator.port | quote }}
+  LOG_LEVEL: {{ .Values.config.logLevel | quote }}
+
+  ORCHESTRATOR_URL: {{ printf "http://langgraph-orchestrator:%v" .Values.orchestrator.port | quote }}
+
+  LLM_BASE_URL: {{ printf "http://slm-inference:%v/v1" .Values.slmInference.port | quote }}
+  LLM_MODEL: {{ .Values.config.llmModel | quote }}
+  LLM_TEMPERATURE: {{ .Values.config.llmTemperature | quote }}
+  LLM_MAX_TOKENS: {{ .Values.config.llmMaxTokens | quote }}
+  LLM_TIMEOUT_SECONDS: {{ .Values.config.llmTimeoutSeconds | quote }}
+
+  CHECKPOINTER_BACKEND: "redis"
+  REDIS_URL: {{ printf "redis://redis:%v" .Values.redis.port | quote }}
+
+  MCP_SERVER_URL: {{ printf "http://github-mcp-server:%v" .Values.githubMcp.port | quote }}
+  MCP_TIMEOUT_SECONDS: {{ .Values.config.mcpTimeoutSeconds | quote }}
+  MCP_READONLY: {{ .Values.config.mcpReadonly | quote }}
+
+  SANDBOX_MCP_URL: {{ printf "http://sandbox-mcp-server:%v" .Values.sandboxMcp.port | quote }}
+  SANDBOX_MCP_TIMEOUT_SECONDS: {{ .Values.config.sandboxMcpTimeoutSeconds | quote }}
+
+  MAX_TOOL_CALLS_PER_RUN: {{ .Values.config.maxToolCallsPerRun | quote }}
+  GITHUB_OAUTH_SCOPES: {{ .Values.config.githubOauthScopes | quote }}
+  GITHUB_OAUTH_TOKEN_TTL_SECONDS: {{ .Values.config.githubOauthTokenTtlSeconds | quote }}
+
+  FRONTEND_URL: {{ .Values.config.frontendUrl | quote }}
+  CORS_ORIGINS: {{ .Values.config.corsOrigins | quote }}
+  GITHUB_OAUTH_CALLBACK_URL: {{ .Values.config.githubOauthCallbackUrl | quote }}

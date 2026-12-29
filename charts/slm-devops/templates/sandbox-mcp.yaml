@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sandbox-mcp-server
+  labels:
+    app: sandbox-mcp-server
+    {{- include "slm-devops.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.sandboxMcp.replicas }}
+  selector:
+    matchLabels:
+      app: sandbox-mcp-server
+  template:
+    metadata:
+      labels:
+        app: sandbox-mcp-server
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: sandbox-mcp-server
+          image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.sandboxMcp.repository .Values.imageTag }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          ports:
+            - containerPort: {{ .Values.sandboxMcp.port }}
+              name: http
+          env:
+            - name: SEMGREP_SEND_METRICS
+              value: "off"
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            {{- toYaml .Values.sandboxMcp.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.sandboxMcp.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.sandboxMcp.port }}
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          volumeMounts:
+            - name: sandbox-tmp
+              mountPath: /tmp
+      volumes:
+        - name: sandbox-tmp
+          emptyDir:
+            sizeLimit: {{ .Values.sandboxMcp.tmpSizeLimit }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sandbox-mcp-server
+  labels:
+    app: sandbox-mcp-server
+    {{- include "slm-devops.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    app: sandbox-mcp-server
+  ports:
+    - name: http
+      port: {{ .Values.sandboxMcp.port }}
+      targetPort: {{ .Values.sandboxMcp.port }}

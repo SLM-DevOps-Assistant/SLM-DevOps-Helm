@@ -1,0 +1,15 @@
+# Secrets & local overrides (NEVER commit real tokens)
+*.secret.yaml
+secrets.yaml
+values.local.yaml
+.env
+.env.*
+
+# Helm packaged tarballs
+*.tgz
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp

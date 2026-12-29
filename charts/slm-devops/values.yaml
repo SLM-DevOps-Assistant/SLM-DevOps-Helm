@@ -1,0 +1,128 @@
+# Default values for slm-devops Helm chart
+
+ecrRegistry: "240797212774.dkr.ecr.eu-west-1.amazonaws.com"
+imageTag: "v1"
+imagePullPolicy: Always
+
+storageClass:
+  create: true
+  name: gp3
+
+secrets:
+  existingSecretName: slm-devops-secrets
+
+config:
+  appName: "Agent Orchestrator"
+  appVersion: "0.2.0"
+  environment: "production"
+  logLevel: "INFO"
+  llmModel: "deepseek-chat"
+  llmTemperature: "0.2"
+  llmMaxTokens: "4096"
+  llmTimeoutSeconds: "120.0"
+  mcpTimeoutSeconds: "45.0"
+  mcpReadonly: "true"
+  sandboxMcpTimeoutSeconds: "150.0"
+  maxToolCallsPerRun: "12"
+  githubOauthScopes: "repo,read:org"
+  githubOauthTokenTtlSeconds: "604800"
+  frontendUrl: "http://localhost:3000"
+  corsOrigins: "http://localhost:3000"
+  githubOauthCallbackUrl: "http://localhost:8000/api/v1/auth/github/callback"
+
+chatUi:
+  repository: "slm-devops/chat-ui"
+  replicas: 1
+  port: 3000
+  resources:
+    requests:
+      cpu: "150m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+orchestrator:
+  repository: "slm-devops/orchestrator"
+  replicas: 1
+  port: 8000
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "512Mi"
+    limits:
+      cpu: "1000m"
+      memory: "1Gi"
+
+slmInference:
+  # Override customImage (e.g. vllm/vllm-openai:latest) + args when swapping to fine-tuned Qwen/Phi
+  customImage: ""
+  repository: "slm-devops/slm-inference"
+  replicas: 1
+  port: 8080
+  args: []
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "256Mi"
+    limits:
+      cpu: "1000m"
+      memory: "1Gi"
+  gpu:
+    enabled: false
+    count: 1
+    tolerations:
+      - key: "nvidia.com/gpu"
+        operator: "Exists"
+        effect: "NoSchedule"
+  startupProbe:
+    failureThreshold: 30
+    periodSeconds: 10
+
+githubMcp:
+  image: "ghcr.io/github/github-mcp-server:latest"
+  replicas: 1
+  port: 8082
+  tools: "get_file_contents,get_repository_tree,get_commit,search_code,list_pull_requests,pull_request_read,actions_list,actions_get,get_job_logs,create_or_update_file,push_files,create_branch,create_pull_request"
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+sandboxMcp:
+  repository: "slm-devops/sandbox-mcp"
+  replicas: 1
+  port: 8083
+  tmpSizeLimit: "2Gi"
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+    limits:
+      cpu: "2000m"
+      memory: "4Gi"
+
+redis:
+  image: "redis:7-alpine"
+  port: 6379
+  storageSize: "5Gi"
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+networkPolicy:
+  enabled: true
+
+ingress:
+  enabled: true
+  className: alb
+  scheme: internet-facing
+  idleTimeoutSeconds: "180"
+  host: ""
