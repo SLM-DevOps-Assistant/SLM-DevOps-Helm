@@ -1,0 +1,37 @@
+# Argo CD GitOps Application for SLM-DevOps-Assistant
+# Bootstrap once with:
+#   kubectl apply -f argocd/project.yaml -f argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: slm-devops
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: slm-devops
+  source:
+    repoURL: https://github.com/SLM-DevOps-Assistant/SLM-DevOps-Helm.git
+    targetRevision: main
+    path: charts/slm-devops
+    helm:
+      releaseName: slm-devops
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: slm-devops
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+      - PruneLast=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m

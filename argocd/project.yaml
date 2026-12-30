@@ -1,0 +1,23 @@
+# Least-privilege Argo CD AppProject for SLM-DevOps-Assistant
+# Restricts Argo CD to ONLY this Helm repository, the `slm-devops` namespace,
+# and cluster-scoped StorageClass (for gp3 EBS volumes).
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: slm-devops
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: SLM-DevOps-Assistant multi-agent platform
+  sourceRepos:
+    - https://github.com/SLM-DevOps-Assistant/SLM-DevOps-Helm.git
+  destinations:
+    - namespace: slm-devops
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: storage.k8s.io
+      kind: StorageClass
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
