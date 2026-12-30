@@ -3,22 +3,18 @@
 ecrRegistry: "240797212774.dkr.ecr.eu-west-1.amazonaws.com"
 imageTag: "v1"
 imagePullPolicy: Always
-
 storageClass:
   create: true
   name: gp3
-
 secrets:
   orchestratorSecretName: slm-devops-orchestrator-secrets
   slmInferenceSecretName: slm-devops-slm-inference-secrets
-
 externalSecrets:
   enabled: true
   awsRegion: "eu-west-1"
   refreshInterval: "5m"
   orchestratorRemoteSecret: "slm-devops/orchestrator"
   slmInferenceRemoteSecret: "slm-devops/slm-inference"
-
 config:
   appName: "Agent Orchestrator"
   appVersion: "0.2.0"
@@ -41,7 +37,6 @@ config:
   frontendUrl: "http://localhost:3000"
   corsOrigins: "http://localhost:3000"
   githubOauthCallbackUrl: "http://localhost:8000/api/v1/auth/github/callback"
-
 chatUi:
   repository: "slm-devops/chat-ui"
   tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
@@ -54,7 +49,6 @@ chatUi:
     limits:
       cpu: "500m"
       memory: "512Mi"
-
 orchestrator:
   repository: "slm-devops/orchestrator"
   tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
@@ -67,12 +61,11 @@ orchestrator:
     limits:
       cpu: "1000m"
       memory: "1Gi"
-
 slmInference:
   # Override customImage (e.g. vllm/vllm-openai:latest) + args when swapping to fine-tuned Qwen/Phi
   customImage: ""
   repository: "slm-devops/slm-inference"
-  tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
+  tag: "84b8ea9" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 8080
   args: []
@@ -93,7 +86,6 @@ slmInference:
   startupProbe:
     failureThreshold: 30
     periodSeconds: 10
-
 githubMcp:
   image: "ghcr.io/github/github-mcp-server:latest"
   replicas: 1
@@ -106,7 +98,6 @@ githubMcp:
     limits:
       cpu: "500m"
       memory: "512Mi"
-
 sandboxMcp:
   repository: "slm-devops/sandbox-mcp"
   tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
@@ -120,7 +111,6 @@ sandboxMcp:
     limits:
       cpu: "2000m"
       memory: "4Gi"
-
 redis:
   image: "redis:8-alpine"
   port: 6379
@@ -132,14 +122,11 @@ redis:
     limits:
       cpu: "500m"
       memory: "1Gi"
-
 networkPolicy:
   enabled: true
-
 ingress:
   enabled: true
   className: alb
   scheme: internet-facing
   idleTimeoutSeconds: "240"
   host: ""
-
