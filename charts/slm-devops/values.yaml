@@ -23,6 +23,7 @@ config:
   appName: "Agent Orchestrator"
   appVersion: "0.2.0"
   environment: "production"
+  authMode: "github"
   logLevel: "INFO"
   llmModel: "deepseek-chat"
   llmTemperature: "0.2"
