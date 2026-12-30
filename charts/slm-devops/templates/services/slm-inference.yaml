@@ -43,7 +43,7 @@ spec:
             - name: DEEPSEEK_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.secrets.existingSecretName }}
+                  name: {{ .Values.secrets.slmInferenceSecretName }}
                   key: DEEPSEEK_API_KEY
                   optional: true
           resources:

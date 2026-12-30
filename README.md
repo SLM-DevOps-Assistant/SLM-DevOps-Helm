@@ -9,16 +9,16 @@ Kubernetes **Helm Chart** and deployment scripts for the **SLM-DevOps-Assistant*
 ```text
 SLM-DevOps-Helm/
 ├── examples/
-│   └── secrets.example.yaml        # Template only — real secrets applied out-of-band
+│   └── secrets.example.yaml        # Reference for local non-ESO installs (EKS uses AWS Secrets Manager + ESO)
 ├── scripts/
-│   └── deploy.sh                   # Syncs K8s Secret from local .env + runs helm upgrade --install
+│   └── deploy.sh                   # Deploys Helm chart (with ESO) and syncs ALB/CloudFront OAuth & CORS URLs
 └── charts/slm-devops/
     ├── Chart.yaml
     ├── values.yaml
     └── templates/
         ├── _helpers.tpl            # Shared Helm label/name helpers
         ├── NOTES.txt               # Post-install CLI instructions printed by Helm
-        ├── platform/               # Cluster storage, config, Redis, NetworkPolicy, ALB Ingress
+        ├── platform/               # StorageClass, ConfigMap, ExternalSecrets, Redis, NetworkPolicy, ALB Ingress
         └── services/               # Application microservices (chat-ui, orchestrator, MCPs, SLM)
 ```
 
@@ -28,6 +28,9 @@ SLM-DevOps-Helm/
 # Validate locally
 helm lint --strict ./charts/slm-devops
 
-# Deploy to EKS (reads AWS account/region + creates K8s Secret out-of-band)
+# 1. Populate AWS Secrets Manager out-of-band (first time or on manual rotation)
+../SLM-DevOps-Infrastructure/scripts/sync-secrets-to-aws.sh
+
+# 2. Deploy to EKS (ESO automatically syncs AWS Secrets Manager -> K8s Secrets)
 ./scripts/deploy.sh
 ```

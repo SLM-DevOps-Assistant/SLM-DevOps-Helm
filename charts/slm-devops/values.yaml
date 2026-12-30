@@ -9,7 +9,15 @@ storageClass:
   name: gp3
 
 secrets:
-  existingSecretName: slm-devops-secrets
+  orchestratorSecretName: slm-devops-orchestrator-secrets
+  slmInferenceSecretName: slm-devops-slm-inference-secrets
+
+externalSecrets:
+  enabled: true
+  awsRegion: "eu-west-1"
+  refreshInterval: "5m"
+  orchestratorRemoteSecret: "slm-devops/orchestrator"
+  slmInferenceRemoteSecret: "slm-devops/slm-inference"
 
 config:
   appName: "Agent Orchestrator"

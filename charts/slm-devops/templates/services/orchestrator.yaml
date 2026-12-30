@@ -32,7 +32,7 @@ spec:
             - configMapRef:
                 name: slm-devops-config
             - secretRef:
-                name: {{ .Values.secrets.existingSecretName }}
+                name: {{ .Values.secrets.orchestratorSecretName }}
           resources:
             {{- toYaml .Values.orchestrator.resources | nindent 12 }}
           readinessProbe:

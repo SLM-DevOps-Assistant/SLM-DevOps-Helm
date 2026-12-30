@@ -1,7 +1,7 @@
 SLM-DevOps-Assistant deployed into namespace `{{ .Release.Namespace }}`.
 
-1. Check pod health:
-   kubectl get pods -n {{ .Release.Namespace }}
+1. Check pod health and External Secrets sync status:
+   kubectl get pods,externalsecrets -n {{ .Release.Namespace }}
 
 2. Get the public AWS ALB URL:
    ALB_HOST=$(kubectl get ingress slm-devops-ingress -n {{ .Release.Namespace }} -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
