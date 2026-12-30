@@ -18,7 +18,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: orchestrator
-          image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.orchestrator.repository .Values.imageTag }}
+          image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.orchestrator.repository (default .Values.imageTag .Values.orchestrator.tag) }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           securityContext:
             runAsNonRoot: true

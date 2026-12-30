@@ -44,6 +44,7 @@ config:
 
 chatUi:
   repository: "slm-devops/chat-ui"
+  tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 3000
   resources:
@@ -56,6 +57,7 @@ chatUi:
 
 orchestrator:
   repository: "slm-devops/orchestrator"
+  tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 8000
   resources:
@@ -70,6 +72,7 @@ slmInference:
   # Override customImage (e.g. vllm/vllm-openai:latest) + args when swapping to fine-tuned Qwen/Phi
   customImage: ""
   repository: "slm-devops/slm-inference"
+  tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 8080
   args: []
@@ -106,6 +109,7 @@ githubMcp:
 
 sandboxMcp:
   repository: "slm-devops/sandbox-mcp"
+  tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 8083
   tmpSizeLimit: "2Gi"

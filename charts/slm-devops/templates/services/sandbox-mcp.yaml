@@ -18,7 +18,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: sandbox-mcp-server
-          image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.sandboxMcp.repository .Values.imageTag }}
+          image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.sandboxMcp.repository (default .Values.imageTag .Values.sandboxMcp.tag) }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           ports:
             - containerPort: {{ .Values.sandboxMcp.port }}

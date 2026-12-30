@@ -18,7 +18,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: chat-ui
-          image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.chatUi.repository .Values.imageTag }}
+          image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.chatUi.repository (default .Values.imageTag .Values.chatUi.tag) }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           securityContext:
             runAsNonRoot: true

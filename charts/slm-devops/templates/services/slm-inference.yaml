@@ -1,4 +1,4 @@
-{{- $slmImage := default (printf "%s/%s:%s" .Values.ecrRegistry .Values.slmInference.repository .Values.imageTag) .Values.slmInference.customImage -}}
+{{- $slmImage := default (printf "%s/%s:%s" .Values.ecrRegistry .Values.slmInference.repository (default .Values.imageTag .Values.slmInference.tag)) .Values.slmInference.customImage -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
