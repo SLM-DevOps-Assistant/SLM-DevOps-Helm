@@ -13,8 +13,6 @@ SLM-DevOps-Helm/
 │   └── application.yaml            # GitOps Application (prune + selfHeal) watching charts/slm-devops
 ├── examples/
 │   └── secrets.example.yaml        # Reference for local non-ESO installs (EKS uses AWS Secrets Manager + ESO)
-├── scripts/
-│   └── deploy.sh                   # Optional imperative Helm deploy fallback (non-GitOps)
 └── charts/slm-devops/
     ├── Chart.yaml
     ├── values.yaml
@@ -25,14 +23,13 @@ SLM-DevOps-Helm/
         └── services/               # Application microservices (chat-ui, orchestrator, MCPs, SLM)
 ```
 
-## Usage (GitOps with Argo CD — Recommended)
+## Usage (GitOps with Argo CD)
 
 ```bash
 # Validate chart locally
 helm lint --strict ./charts/slm-devops
 
-# 1. Populate AWS Secrets Manager out-of-band (first time or on manual rotation)
-../SLM-DevOps-Infrastructure/scripts/sync-secrets-to-aws.sh
+# 1. Populate secrets directly in AWS Secrets Manager (`slm-devops/orchestrator` & `slm-devops/slm-inference`)
 
 # 2. Bootstrap Argo CD GitOps (one-time)
 kubectl apply -f argocd/project.yaml -f argocd/application.yaml
