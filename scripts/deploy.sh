@@ -57,18 +57,30 @@ helm upgrade --install "${RELEASE_NAME}" "${HELM_REPO_DIR}/charts/slm-devops" \
   --timeout 5m
 
 ALB_HOST="$(kubectl get ingress slm-devops-ingress -n "${NAMESPACE}" -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' 2>/dev/null || true)"
-if [[ -n "${ALB_HOST}" ]]; then
-  echo "==> Detected ALB hostname (${ALB_HOST}); syncing OAuth & CORS URLs..."
+INFRA_TF_DIR="${WORKSPACE_DIR}/SLM-DevOps-Infrastructure/terraform"
+CF_URL=""
+if command -v terraform >/dev/null 2>&1 && [[ -f "${INFRA_TF_DIR}/terraform.tfstate" ]]; then
+  CF_URL="$(terraform -chdir="${INFRA_TF_DIR}" output -raw cloudfront_url 2>/dev/null || true)"
+fi
+
+PUBLIC_URL="${PUBLIC_BASE_URL:-${CF_URL:-}}"
+if [[ -z "${PUBLIC_URL}" && -n "${ALB_HOST}" ]]; then
+  PUBLIC_URL="http://${ALB_HOST}"
+fi
+
+if [[ -n "${PUBLIC_URL}" ]]; then
+  PUBLIC_URL="${PUBLIC_URL%/}"
+  echo "==> Syncing OAuth & CORS URLs to ${PUBLIC_URL}..."
   helm upgrade "${RELEASE_NAME}" "${HELM_REPO_DIR}/charts/slm-devops" \
     --namespace "${NAMESPACE}" \
     --reuse-values \
-    --set "config.frontendUrl=http://${ALB_HOST}" \
-    --set "config.corsOrigins=http://${ALB_HOST}" \
-    --set "config.githubOauthCallbackUrl=http://${ALB_HOST}/api/v1/auth/github/callback" \
-    --set "config.gitlabOauthCallbackUrl=http://${ALB_HOST}/api/v1/auth/gitlab/callback" \
+    --set "config.frontendUrl=${PUBLIC_URL}" \
+    --set "config.corsOrigins=${PUBLIC_URL}" \
+    --set "config.githubOauthCallbackUrl=${PUBLIC_URL}/api/v1/auth/github/callback" \
+    --set "config.gitlabOauthCallbackUrl=${PUBLIC_URL}/api/v1/auth/gitlab/callback" \
     --wait \
     --timeout 3m
-  echo "==> Application live at: http://${ALB_HOST}"
+  echo "==> Application live at: ${PUBLIC_URL}"
 else
   echo "==> ALB hostname is still provisioning. Check with: kubectl get ingress -n ${NAMESPACE}"
 fi
