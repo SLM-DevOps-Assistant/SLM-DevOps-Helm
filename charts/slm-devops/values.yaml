@@ -39,7 +39,7 @@ config:
   githubOauthCallbackUrl: "http://localhost:8000/api/v1/auth/github/callback"
 chatUi:
   repository: "slm-devops/chat-ui"
-  tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
+  tag: "44d18e2" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 3000
   resources:
