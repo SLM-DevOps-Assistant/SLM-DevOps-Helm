@@ -39,7 +39,7 @@ config:
   githubOauthCallbackUrl: "http://k8s-slmdevop-slmdevop-300c126225-427518722.eu-west-1.elb.amazonaws.com/api/v1/auth/github/callback"
 chatUi:
   repository: "slm-devops/chat-ui"
-  tag: "b7ebbeb" # Optional per-service Git SHA tag (overrides global imageTag)
+  tag: "6ee86eb" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 3000
   resources:
