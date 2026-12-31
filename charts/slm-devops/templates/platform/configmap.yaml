@@ -15,7 +15,7 @@ data:
 
   ORCHESTRATOR_URL: {{ printf "http://langgraph-orchestrator:%v" .Values.orchestrator.port | quote }}
 
-  LLM_BASE_URL: {{ printf "http://slm-inference:%v/v1" .Values.slmInference.port | quote }}
+  LLM_BASE_URL: {{ default (printf "http://slm-inference:%v/v1" .Values.slmInference.port) .Values.config.llmBaseUrl | quote }}
   LLM_MODEL: {{ .Values.config.llmModel | quote }}
   LLM_TEMPERATURE: {{ .Values.config.llmTemperature | quote }}
   LLM_MAX_TOKENS: {{ .Values.config.llmMaxTokens | quote }}
