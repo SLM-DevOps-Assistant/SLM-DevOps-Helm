@@ -100,7 +100,7 @@ githubMcp:
       memory: "512Mi"
 sandboxMcp:
   repository: "slm-devops/sandbox-mcp"
-  tag: "" # Optional per-service Git SHA tag (overrides global imageTag)
+  tag: "f0b659c" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 8083
   tmpSizeLimit: "2Gi"
