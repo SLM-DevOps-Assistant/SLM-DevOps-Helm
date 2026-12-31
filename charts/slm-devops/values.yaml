@@ -57,7 +57,7 @@ chatUi:
       memory: "512Mi"
 orchestrator:
   repository: "slm-devops/orchestrator"
-  tag: "4ea009e" # Optional per-service Git SHA tag (overrides global imageTag)
+  tag: "1c065fe" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 8000
   resources:
