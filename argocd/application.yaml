@@ -21,6 +21,15 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: slm-devops
+  ignoreDifferences:
+    # Kubernetes API server injects default PVC fields into StatefulSet volumeClaimTemplates
+    - group: apps
+      kind: StatefulSet
+      jqPathExpressions:
+        - .spec.volumeClaimTemplates[]?.apiVersion
+        - .spec.volumeClaimTemplates[]?.kind
+        - .spec.volumeClaimTemplates[]?.status
+        - .spec.volumeClaimTemplates[]?.spec.volumeMode
   syncPolicy:
     automated:
       prune: true
@@ -29,6 +38,7 @@ spec:
       - CreateNamespace=true
       - ServerSideApply=true
       - PruneLast=true
+      - RespectIgnoreDifferences=true
     retry:
       limit: 5
       backoff:
