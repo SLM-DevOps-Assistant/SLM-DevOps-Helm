@@ -33,10 +33,10 @@ config:
   githubOauthTokenTtlSeconds: "604800"
   gitlabBaseUrl: "https://gitlab.com"
   gitlabOauthScopes: "api read_user read_repository write_repository"
-  gitlabOauthCallbackUrl: "http://localhost:8000/api/v1/auth/gitlab/callback"
-  frontendUrl: "http://localhost:3000"
-  corsOrigins: "http://localhost:3000"
-  githubOauthCallbackUrl: "http://localhost:8000/api/v1/auth/github/callback"
+  gitlabOauthCallbackUrl: "http://k8s-slmdevop-slmdevop-300c126225-427518722.eu-west-1.elb.amazonaws.com/api/v1/auth/gitlab/callback"
+  frontendUrl: "http://k8s-slmdevop-slmdevop-300c126225-427518722.eu-west-1.elb.amazonaws.com"
+  corsOrigins: "http://k8s-slmdevop-slmdevop-300c126225-427518722.eu-west-1.elb.amazonaws.com"
+  githubOauthCallbackUrl: "http://k8s-slmdevop-slmdevop-300c126225-427518722.eu-west-1.elb.amazonaws.com/api/v1/auth/github/callback"
 chatUi:
   repository: "slm-devops/chat-ui"
   tag: "44d18e2" # Optional per-service Git SHA tag (overrides global imageTag)
