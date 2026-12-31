@@ -45,7 +45,7 @@ config:
   scannerMaxConcurrent: "2"
 chatUi:
   repository: "slm-devops/chat-ui"
-  tag: "312856e" # Optional per-service Git SHA tag (overrides global imageTag)
+  tag: "4183a7f" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 3000
   resources:
