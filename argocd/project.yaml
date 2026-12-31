@@ -16,6 +16,8 @@ spec:
     - namespace: slm-devops
       server: https://kubernetes.default.svc
   clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
     - group: storage.k8s.io
       kind: StorageClass
   namespaceResourceWhitelist:
