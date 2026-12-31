@@ -17,6 +17,9 @@ spec:
         - podSelector:
             matchLabels:
               app: langgraph-orchestrator
+        - podSelector:
+            matchLabels:
+              app: scanner-worker
       ports:
         - protocol: TCP
           port: {{ .Values.sandboxMcp.port }}
@@ -62,6 +65,9 @@ spec:
         - podSelector:
             matchLabels:
               app: langgraph-orchestrator
+        - podSelector:
+            matchLabels:
+              app: scanner-worker
       ports:
         - protocol: TCP
           port: {{ .Values.redis.port }}
@@ -83,6 +89,9 @@ spec:
         - podSelector:
             matchLabels:
               app: langgraph-orchestrator
+        - podSelector:
+            matchLabels:
+              app: scanner-worker
       ports:
         - protocol: TCP
           port: {{ .Values.slmInference.port }}

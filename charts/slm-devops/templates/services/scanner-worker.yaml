@@ -1,0 +1,37 @@
+{{- if .Values.scannerWorker.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scanner-worker
+  labels:
+    app: scanner-worker
+    {{- include "slm-devops.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.scannerWorker.replicas }}
+  selector:
+    matchLabels:
+      app: scanner-worker
+  template:
+    metadata:
+      labels:
+        app: scanner-worker
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: scanner-worker
+          image: {{ printf "%s/%s:%s" .Values.ecrRegistry .Values.orchestrator.repository (default .Values.imageTag .Values.orchestrator.tag) }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: ["python", "-m", "app.workers.scanner_worker"]
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          envFrom:
+            - configMapRef:
+                name: slm-devops-config
+            - secretRef:
+                name: {{ .Values.secrets.orchestratorSecretName }}
+          resources:
+            {{- toYaml .Values.scannerWorker.resources | nindent 12 }}
+{{- end }}

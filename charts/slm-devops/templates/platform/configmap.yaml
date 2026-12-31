@@ -41,4 +41,10 @@ data:
   FRONTEND_URL: {{ .Values.config.frontendUrl | quote }}
   CORS_ORIGINS: {{ .Values.config.corsOrigins | quote }}
   GITHUB_OAUTH_CALLBACK_URL: {{ .Values.config.githubOauthCallbackUrl | quote }}
+  GITHUB_APP_CALLBACK_URL: {{ .Values.config.githubAppCallbackUrl | quote }}
+  SCANNER_ENABLED: {{ .Values.config.scannerEnabled | quote }}
+  SCANNER_POLL_INTERVAL_SECONDS: {{ .Values.config.scannerPollIntervalSeconds | quote }}
+  SCANNER_MIN_INTERVAL_MINUTES: {{ .Values.config.scannerMinIntervalMinutes | quote }}
+  SCANNER_DEFAULT_INTERVAL_MINUTES: {{ .Values.config.scannerDefaultIntervalMinutes | quote }}
+  SCANNER_MAX_CONCURRENT: {{ .Values.config.scannerMaxConcurrent | quote }}
 

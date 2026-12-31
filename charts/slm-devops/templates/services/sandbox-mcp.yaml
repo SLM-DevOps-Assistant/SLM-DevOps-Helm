@@ -48,10 +48,15 @@ spec:
           volumeMounts:
             - name: sandbox-tmp
               mountPath: /tmp
+            - name: trivy-cache
+              mountPath: /cache/trivy
       volumes:
         - name: sandbox-tmp
           emptyDir:
             sizeLimit: {{ .Values.sandboxMcp.tmpSizeLimit }}
+        - name: trivy-cache
+          emptyDir:
+            sizeLimit: {{ .Values.sandboxMcp.trivyCacheSizeLimit }}
 ---
 apiVersion: v1
 kind: Service

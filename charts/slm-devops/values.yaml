@@ -37,6 +37,12 @@ config:
   frontendUrl: "http://k8s-slmdevop-slmdevop-300c126225-427518722.eu-west-1.elb.amazonaws.com"
   corsOrigins: "http://k8s-slmdevop-slmdevop-300c126225-427518722.eu-west-1.elb.amazonaws.com"
   githubOauthCallbackUrl: "http://k8s-slmdevop-slmdevop-300c126225-427518722.eu-west-1.elb.amazonaws.com/api/v1/auth/github/callback"
+  githubAppCallbackUrl: "http://k8s-slmdevop-slmdevop-300c126225-427518722.eu-west-1.elb.amazonaws.com/api/v1/github-app/callback"
+  scannerEnabled: "true"
+  scannerPollIntervalSeconds: "60"
+  scannerMinIntervalMinutes: "360"
+  scannerDefaultIntervalMinutes: "360"
+  scannerMaxConcurrent: "2"
 chatUi:
   repository: "slm-devops/chat-ui"
   tag: "2bab9fc" # Optional per-service Git SHA tag (overrides global imageTag)
@@ -61,6 +67,16 @@ orchestrator:
     limits:
       cpu: "1000m"
       memory: "1Gi"
+scannerWorker:
+  enabled: true
+  replicas: 1
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
 slmInference:
   # Override customImage (e.g. vllm/vllm-openai:latest) + args when swapping to fine-tuned Qwen/Phi
   customImage: ""
@@ -104,6 +120,7 @@ sandboxMcp:
   replicas: 1
   port: 8083
   tmpSizeLimit: "2Gi"
+  trivyCacheSizeLimit: "1Gi"
   resources:
     requests:
       cpu: "500m"
