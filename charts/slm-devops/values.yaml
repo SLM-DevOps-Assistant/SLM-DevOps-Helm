@@ -65,7 +65,7 @@ slmInference:
   # Override customImage (e.g. vllm/vllm-openai:latest) + args when swapping to fine-tuned Qwen/Phi
   customImage: ""
   repository: "slm-devops/slm-inference"
-  tag: "84b8ea9" # Optional per-service Git SHA tag (overrides global imageTag)
+  tag: "c886c2f" # Optional per-service Git SHA tag (overrides global imageTag)
   replicas: 1
   port: 8080
   args: []
